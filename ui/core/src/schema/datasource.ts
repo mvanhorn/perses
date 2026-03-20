@@ -11,25 +11,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {
+  datasourceSpecSchema as datasourceSpecSchemaDevSpec,
+  buildDatasourceSpecSchema as buildDatasourceSpecSchemaDevSpec,
+} from '@perses-dev/spec';
 import { z } from 'zod';
-import { Datasource, DatasourceDefinition, DatasourceSpec } from '../model';
+import { Datasource, DatasourceDefinition } from '../model';
 import { metadataSchema, projectMetadataSchema } from './metadata';
-import { PluginSchema, pluginSchema } from './plugin';
-import { displaySchema } from './display';
+import { PluginSchema } from './plugin';
 
-export const datasourceSpecSchema: z.ZodSchema<DatasourceSpec> = z.object({
-  display: displaySchema.optional(),
-  default: z.boolean(),
-  plugin: pluginSchema,
-});
-
-export function buildDatasourceSpecSchema(pluginSchema: PluginSchema): z.ZodSchema<DatasourceSpec> {
-  return z.object({
-    display: displaySchema.optional(),
-    default: z.boolean(),
-    plugin: pluginSchema,
-  });
-}
+export const datasourceSpecSchema = datasourceSpecSchemaDevSpec;
+export const buildDatasourceSpecSchema = buildDatasourceSpecSchemaDevSpec;
 
 export const datasourceSchema = z.object({
   kind: z.literal('Datasource'),
