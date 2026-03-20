@@ -23,4 +23,5 @@ export type {
   roundStepInterval,
   getSuggestedStepMs,
   DURATION_REGEX,
+  DurationString,
 } from '@perses-dev/spec';

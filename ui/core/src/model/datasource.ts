@@ -11,4 +11,39 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-export type { DatasourceSpec, DatasourceSelector } from '@perses-dev/spec';
+import {
+  DatasourceSpec as DatasourceSpecDevSpec,
+  DatasourceSelector as DatasourceSelectorDevSpec,
+} from '@perses-dev/spec';
+import { Metadata, ProjectMetadata } from './resource';
+
+export type DatasourceSpec = DatasourceSpecDevSpec;
+export type DatasourceSelector = DatasourceSelectorDevSpec;
+
+/**
+ * A Datasource that's available across all projects.
+ */
+export interface GlobalDatasourceResource {
+  kind: 'GlobalDatasource';
+  metadata: Metadata;
+  spec: DatasourceSpecDevSpec;
+}
+
+/**
+ * A Datasource resource, that belongs to a project.
+ */
+export interface DatasourceResource {
+  kind: 'Datasource';
+  metadata: ProjectMetadata;
+  spec: DatasourceSpec;
+}
+
+/**
+ * An intermediary type to regroup the name and the spec of a datasource.
+ */
+export interface DatasourceDefinition {
+  name: string;
+  spec: DatasourceSpec;
+}
+
+export type Datasource = DatasourceResource | GlobalDatasourceResource;
