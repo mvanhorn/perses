@@ -22,4 +22,5 @@ export type {
   toAbsoluteTimeRange,
   roundStepInterval,
   getSuggestedStepMs,
+  DURATION_REGEX,
 } from '@perses-dev/spec';
